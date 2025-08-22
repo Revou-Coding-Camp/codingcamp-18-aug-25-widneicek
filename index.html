@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List - Jansen</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-100 p-4">
+
+    <!-- Hero Website -->
+    <header class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-blue-600">Todo List</h1>
+    </header>
+
+    <!-- Main Content, Todo List Form, List Todo -->
+    <main class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md">
+        <form class="mb-4">
+            <input type="text" id="task-input" placeholder="Add a new task" class="border p-2 rounded w-full mb-2">
+            <input type="date" id="due-date-input" class="border p-2 rounded w-full mb-2">
+            <button type="button" onclick="validateForm();" class="bg-blue-500 text-white p-2 rounded w-full">Add</button>
+        </form>
+
+        <!-- Action button section -->
+        <section class="flex justify-between mb-4">
+            <div>
+                <label for="filter-select" class="mr-2">Filter:</label>
+                <select id="filter-select" onchange="filterTasks()" class="border p-2 rounded">
+                    <option value="all">All</option>
+                    <option value="ongoing">Ongoing</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+            <button onclick="deleteAll()" class="bg-red-500 text-white p-2 rounded">Delete All</button>
+        </section>
+
+        <!-- List of Task -->
+        <section>
+            <header class="mb-2">
+                <h2 class="text-2xl font-semibold">Tasks</h2>
+            </header>
+
+            <ul class="my-4" id="task-list">
+                <!-- Tasks will be added here by JavaScript -->
+            </ul>
+        </section>
+    </main>
+
+    <footer class="text-center mt-8 text-gray-600">
+        <span>&copy; 2025 Jansen. All rights reserved.</span>
+    </footer>
+
+    <!-- JS External -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
